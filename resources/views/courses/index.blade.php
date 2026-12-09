@@ -1,18 +1,18 @@
 <x-app-layout>
-    <x-slot name="header">
+    <div class="p-8">
         <div class="flex items-center justify-between">
             <div>
-                <h2 class="text-xl font-semibold text-gray-800">Daftar Course</h2>
-                <p class="mt-1 text-sm text-gray-500">Pilih course yang tersedia untuk mulai belajar.</p>
+                <h2 class="text-xl font-semibold text-gray-800">All Courses</h2>
+                <p class="mt-1 text-sm text-gray-500">Choose an available course to start learning.</p>
             </div>
         </div>
-    </x-slot>
+    </div>
 
-    <div class="py-8">
+    <div>
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             @if ($courses->isEmpty())
                 <div class="rounded-xl border border-gray-200 bg-white p-10 text-center text-gray-500">
-                    Belum ada course yang dipublikasikan.
+                    No published courses yet.
                 </div>
             @else
                 <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -39,7 +39,7 @@
                             <div class="mt-6">
                                 <a href="{{ route('courses.show', $course) }}"
                                    class="inline-flex w-full items-center justify-center rounded-lg bg-[#0B63F6] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700">
-                                    Lihat Course
+                                    See Course
                                 </a>
                             </div>
                         </div>

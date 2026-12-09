@@ -27,8 +27,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     // Streaming video: otorisasi dicek di controller
-    // Route::get('/lessons/{lesson}/video', [LessonVideoController::class, 'show'])
-    //     ->name('lessons.video');
+    Route::get('/lessons/{lesson}/video', [LessonVideoController::class, 'show'])
+        ->name('lessons.video');
 });
 
 // Admin
@@ -37,6 +37,8 @@ Route::middleware(['auth', 'role:admin'])
     ->name('admin.')
     ->group(function () {
         Route::resource('courses', CourseController::class)->except('show');
+        Route::post('courses/{course}/lessons/reorder', [LessonController::class, 'reorder'])
+            ->name('courses.lessons.reorder');
         Route::resource('courses.lessons', LessonController::class)->shallow()->except('show');
         Route::post('lessons/{lesson}/move/{direction}', [LessonController::class, 'move'])
             ->whereIn('direction', ['up', 'down'])

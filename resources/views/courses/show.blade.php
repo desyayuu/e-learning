@@ -8,42 +8,41 @@
         </div>
     </div>
 
-    <div class="py-8">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-6">
-            <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
-                <!-- Video / Active Lesson -->
-                <div class="lg:col-span-2 rounded-xl border border-gray-200 bg-white p-6">
-                    @if ($activeLesson)
-                        <h3 class="text-lg font-semibold text-gray-900">{{ $activeLesson->title }}</h3>
+    <div class="px-8 pb-8">
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
+            <!-- Video / Active Lesson -->
+            <div class="lg:col-span-8 xl:col-span-9 rounded-xl border border-gray-200 bg-white p-6">
+                @if ($activeLesson)
+                    <h3 class="text-lg font-semibold text-gray-900">{{ $activeLesson->title }}</h3>
 
-                        @if ($activeLesson->video_status === 'ready' && $activeLesson->video_path)
-                            <div class="mt-4 overflow-hidden rounded-lg bg-black">
-                                <video
-                                    controls
-                                    class="w-full"
-                                    src="{{ route('courses.lessons.video', [$course, $activeLesson->id]) }}"
-                                >
-                                     Browser Anda tidak mendukung pemutar video.
-                                </video>
-                            </div>
-                        @else
-                            <div class="mt-4 rounded-lg border border-dashed border-gray-300 bg-gray-50 p-8 text-center text-sm text-gray-500">
-                                Video untuk lesson ini belum tersedia.
-                            </div>
-                        @endif
-
-                        @if ($activeLesson->description)
-                            <p class="mt-4 text-sm text-gray-600 whitespace-pre-line">{{ $activeLesson->description }}</p>
-                        @endif
+                    @if ($activeLesson->video_status === 'ready' && $activeLesson->video_path)
+                        <div class="mt-4 aspect-video w-full overflow-hidden rounded-lg bg-black">
+                            <video
+                                controls
+                                class="h-full w-full object-contain"
+                                src="{{ route('courses.lessons.video', [$course, $activeLesson->id]) }}"
+                            >
+                                Your browser doesn't support video playback
+                            </video>
+                        </div>
                     @else
-                        <p class="py-8 text-center text-sm text-gray-500">Belum ada lesson pada course ini.</p>
+                        <div class="mt-4 aspect-video w-full flex items-center justify-center rounded-lg border border-dashed border-gray-300 bg-gray-50 p-8 text-center text-sm text-gray-500">
+                            No video available for this lesson yet
+                        </div>
                     @endif
-                </div>
 
-                <!-- Lesson List -->
-                <div class="rounded-xl border border-gray-200 bg-white p-4">
+                    @if ($activeLesson->description)
+                        <p class="mt-4 text-sm text-gray-600 whitespace-pre-line">{{ $activeLesson->description }}</p>
+                    @endif
+                @else
+                    <p class="py-8 text-center text-sm text-gray-500">No lessons in this course yet.</p>
+                @endif
+            </div>
+
+            <!-- Lesson List -->
+            <div class="lg:col-span-4 xl:col-span-3 rounded-xl border border-gray-200 bg-white p-4">
                     <h3 class="px-2 pb-3 text-sm font-semibold uppercase tracking-wide text-gray-500 border-b border-gray-100">
-                        Daftar Lesson ({{ $lessons->count() }})
+                        All Lessons ({{ $lessons->count() }})
                     </h3>
 
                     <div class="mt-3 space-y-2">
@@ -59,10 +58,9 @@
                                 <span class="font-medium">{{ $lesson->title }}</span>
                             </a>
                         @empty
-                            <p class="px-2 py-4 text-sm text-gray-500">Belum ada lesson.</p>
+                            <p class="px-2 py-4 text-sm text-gray-500">No lessons yet.</p>
                         @endforelse
                     </div>
-                </div>
             </div>
         </div>
     </div>

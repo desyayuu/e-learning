@@ -21,7 +21,7 @@
                 <div>
                     <x-input-label for="description" value="Description" />
                     <textarea id="description" name="description" rows="5"
-                              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">{{ old('description', $course?->description) }}</textarea>
+                              class="mt-1 block w-full rounded-md border-blue-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">{{ old('description', $course?->description) }}</textarea>
                     <x-input-error :messages="$errors->get('description')" class="mt-2" />
                 </div>
 
@@ -33,7 +33,7 @@
                             <option value="{{ $value }}" @selected(old('status', $course?->status ?? 'draft') === $value)>{{ $label }}</option>
                         @endforeach
                     </select>
-                    <p class="mt-1 text-xs text-gray-500">Only published course visible for student</p>
+                    <p class="mt-1 text-xs text-gray-500">Only published courses are visible for students.</p>
                     <x-input-error :messages="$errors->get('status')" class="mt-2" />
                 </div>
 

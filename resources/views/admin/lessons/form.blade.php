@@ -17,20 +17,20 @@
                 <div id="form-errors" class="hidden rounded-md bg-red-100 p-3 text-sm text-red-800"></div>
 
                 <div>
-                    <x-input-label for="title" value="Judul" />
+                    <x-input-label for="title" value="Title" />
                     <x-text-input id="title" name="title" class="mt-1 block w-full"
                                   :value="old('title', $lesson?->title)" required />
                 </div>
 
                 <div>
-                    <x-input-label for="description" value="Deskripsi" />
+                    <x-input-label for="description" value="Description" />
                     <textarea id="description" name="description" rows="4"
-                              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">{{ old('description', $lesson?->description) }}</textarea>
+                              class="mt-1 block w-full rounded-md border-blue-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">{{ old('description', $lesson?->description) }}</textarea>
                 </div>
 
                 @if ($lesson && $lesson->video_original_name)
                     <div>
-                        <x-input-label value="Video saat ini" />
+                        <x-input-label value="Existing Video" />
                         <div class="mt-1 flex items-center justify-between rounded-md border border-gray-200 bg-gray-50 px-4 py-3 text-sm">
                             <span>
                                 {{ $lesson->video_original_name }}
@@ -44,16 +44,16 @@
                 @endif
 
                 <div>
-                    <x-input-label for="video" :value="$lesson ? 'Ganti video (opsional)' : 'File video'" />
+                    <x-input-label for="video" :value="$lesson ? 'Change Video (Optional)' : 'File video'" />
                     <input id="video" name="video" type="file" accept="video/mp4,video/webm"
-                           class="mt-1 block w-full text-sm text-gray-700 file:mr-4 file:rounded-md file:border-0 file:bg-indigo-50 file:px-4 file:py-2 file:font-semibold file:text-indigo-700"
+                           class="mt-1 block w-full text-sm text-gray-700 file:mr-4 file:rounded-md file:border-0 file:bg-indigo-50 file:px-4 file:py-2 file:font-semibold"
                            @required(! $lesson)>
-                    <p class="mt-1 text-xs text-gray-500">Format MP4 atau WebM, maksimal 200 MB.</p>
+                    <p class="mt-1 text-xs text-gray-500">MP4 or WebM (max. 200 MB)</p>
                 </div>
 
                 <div id="progress-wrap" class="hidden">
                     <div class="mb-1 flex justify-between text-xs text-gray-600">
-                        <span id="progress-label">Mengunggah...</span>
+                        <span id="progress-label">Uploading...</span>
                         <span id="progress-pct">0%</span>
                     </div>
                     <div class="h-2 rounded bg-gray-200">
@@ -63,8 +63,8 @@
 
                 <div class="flex justify-end gap-3">
                     <a href="{{ route('admin.courses.lessons.index', $course) }}"
-                       class="rounded-md border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">Batal</a>
-                    <x-primary-button id="submit-btn">Simpan</x-primary-button>
+                       class="rounded-xl border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">Cancel</a>
+                    <x-primary-button id="submit-btn">Save</x-primary-button>
                 </div>
             </form>
         </div>
@@ -99,7 +99,7 @@
                 wrap.classList.remove('hidden');
                 bar.style.width = '0%';
                 pct.textContent = '0%';
-                label.textContent = 'Mengunggah...';
+                label.textContent = 'Uploading...';
             }
 
             const xhr = new XMLHttpRequest();
@@ -112,7 +112,7 @@
                 const p = Math.round((ev.loaded / ev.total) * 100);
                 bar.style.width = p + '%';
                 pct.textContent = p + '%';
-                if (p === 100) label.textContent = 'Memproses di server...';
+                if (p === 100) label.textContent = 'Processing on server';
             };
 
             xhr.onload = () => {

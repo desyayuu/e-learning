@@ -25,7 +25,7 @@ class CourseController extends Controller
         $data = $this->validated($request);
         Course::create($data + ['created_by' => $request->user()->id]);
 
-        return redirect()->route('admin.courses.index')->with('status', 'Course berhasil ditambahkan.');
+        return redirect()->route('admin.courses.index')->with('status', 'New course added successfully.');
     }
 
     public function edit(Course $course)
@@ -37,14 +37,14 @@ class CourseController extends Controller
     {
         $course->update($this->validated($request));
 
-        return redirect()->route('admin.courses.index')->with('status', 'Course berhasil diperbarui.');
+        return redirect()->route('admin.courses.index')->with('status', 'Course updated successfully');
     }
 
     public function destroy(Course $course)
     {
         $course->delete();
 
-        return redirect()->route('admin.courses.index')->with('status', 'Course berhasil dihapus.');
+        return redirect()->route('admin.courses.index')->with('status', 'Course successfully deleted');
     }
 
     private function validated(Request $request): array

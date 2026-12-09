@@ -43,7 +43,7 @@
     @endphp
 
     <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
-        <!-- <a
+        <a
             href="{{ route('dashboard') }}"
             class="{{ $baseItemClass }} {{ request()->routeIs('dashboard') ? $activeItemClass : $inactiveItemClass }}"
         >
@@ -51,7 +51,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.25 9.75V20.25a.75.75 0 00.75.75h4.5v-5.25a1.5 1.5 0 011.5-1.5h0a1.5 1.5 0 011.5 1.5V21h4.5a.75.75 0 00.75-.75V9.75" />
             </svg>
             <span>{{ __('Dashboard') }}</span>
-        </a> -->
+        </a>
 
         @php
             $isAdmin = auth()->user()?->isAdmin();

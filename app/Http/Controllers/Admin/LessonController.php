@@ -42,7 +42,7 @@ class LessonController extends Controller
 
         $this->storeVideo($lesson, $request->file('video'));
 
-        return $this->done($request, $course, 'Lesson berhasil ditambahkan.');
+        return $this->done($request, $course, 'New Lesson added successfully.');
     }
 
     public function edit(Lesson $lesson)
@@ -67,7 +67,7 @@ class LessonController extends Controller
             $this->storeVideo($lesson, $request->file('video'));
         }
 
-        return $this->done($request, $lesson->course, 'Lesson berhasil diperbarui.');
+        return $this->done($request, $lesson->course, 'Lesson updated successfully.');
     }
 
     public function destroy(Lesson $lesson)
@@ -76,7 +76,7 @@ class LessonController extends Controller
         $lesson->delete(); // file video ikut dihapus lewat event deleting di model
 
         return redirect()->route('admin.courses.lessons.index', $course)
-            ->with('status', 'Lesson berhasil dihapus.');
+            ->with('status', 'Lesson successfully deleted');
     }
 
     public function move(Lesson $lesson, string $direction)
@@ -98,6 +98,33 @@ class LessonController extends Controller
         }
 
         return back();
+    }
+
+    public function reorder(Request $request, Course $course)
+    {
+        $data = $request->validate([
+            'order' => ['required', 'array', 'min:1'],
+            'order.*' => ['required', 'string'],
+        ]);
+
+        $validIds = $course->lessons()->pluck('id')->all();
+        $order = array_values(array_unique(array_intersect($data['order'], $validIds)));
+
+        foreach ($validIds as $id) {
+            if (! in_array($id, $order, true)) {
+                $order[] = $id;
+            }
+        }
+
+        DB::transaction(function () use ($course, $order) {
+            foreach ($order as $index => $lessonId) {
+                $course->lessons()
+                    ->where('id', $lessonId)
+                    ->update(['position' => $index + 1]);
+            }
+        });
+
+        return response()->json(['status' => 'ok']);
     }
 
     private function videoRules(bool $required): array
@@ -137,7 +164,6 @@ class LessonController extends Controller
             }
         } catch (\Throwable $e) {
             report($e);
-            // Kalau ini penggantian video, video lama masih utuh dan tetap dipakai
             $lesson->update([
                 'video_status' => $oldPath ? 'ready' : 'failed',
                 'video_error' => Str::limit($e->getMessage(), 250),

@@ -54,4 +54,28 @@ class AdminLessonTest extends TestCase
         $this->assertSoftDeleted('m_course', ['id' => $course->id]);
         Storage::disk('local')->assertMissing($videoPath);
     }
+
+    public function test_admin_can_reorder_lessons(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $course = Course::create([
+            'created_by' => $admin->id,
+            'title' => 'Course Urutan',
+            'description' => 'Deskripsi',
+            'status' => 'published',
+        ]);
+
+        $l1 = $course->lessons()->create(['title' => 'L1', 'position' => 1, 'video_status' => 'ready']);
+        $l2 = $course->lessons()->create(['title' => 'L2', 'position' => 2, 'video_status' => 'ready']);
+        $l3 = $course->lessons()->create(['title' => 'L3', 'position' => 3, 'video_status' => 'ready']);
+
+        $this->actingAs($admin)
+            ->postJson(route('admin.courses.lessons.reorder', $course), [
+                'order' => [$l3->id, $l1->id, $l2->id],
+            ])
+            ->assertOk()
+            ->assertJson(['status' => 'ok']);
+
+        $this->assertSame([$l3->id, $l1->id, $l2->id], $course->lessons()->pluck('id')->all());
+    }
 }

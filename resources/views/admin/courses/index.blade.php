@@ -2,7 +2,7 @@
         <div class="flex p-8 items-center justify-between">
             <h2 class="text-xl font-semibold text-gray-800">Manage Course</h2>
             <a href="{{ route('admin.courses.create') }}"
-               class="rounded-xl bg-[#0B63F6] px-4 py-2 text-sm font-semibold text-white hover:bg-blue-400">
+               class="rounded-xl bg-[#0B63F6] px-4 py-2 text-sm font-semibold text-white hover:bg-blue-600">
                 + Add Course
             </a>
         </div>

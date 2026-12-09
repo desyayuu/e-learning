@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('m_course', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignId('created_by')->constrained('d_user')->cascadeOnDelete();
+            $table->foreignUuid('created_by')->constrained('d_user')->cascadeOnDelete();
             $table->string('title');
             $table->text('description')->nullable();
             $table->enum('status', ['draft', 'published'])->default('draft');

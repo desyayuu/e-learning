@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Course extends Model
 {
-    use HasFactory, SoftDeletes, HasUuids;
+    use HasFactory, SoftDeletes, HasUuids, HasAudit;
 
     protected $table = 'm_course';
 
@@ -36,9 +36,14 @@ class Course extends Model
 
     protected static function booted(): void
     {
-        // Hapus file video semua lesson saat course dihapus
         static::deleting(function (Course $course) {
-            $course->lessons->each->deleteVideoFile();
+            if ($course->isForceDeleting()) {
+                $course->lessons()->withTrashed()->get()->each->forceDelete();
+
+                return;
+            }
+
+            $course->lessons->each->delete();
         });
     }
 }

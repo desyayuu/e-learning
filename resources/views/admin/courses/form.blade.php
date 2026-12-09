@@ -28,7 +28,7 @@
                 <div>
                     <x-input-label for="status" value="Status" />
                     <select id="status" name="status"
-                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            class="mt-1 block w-full rounded-md border-blue-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
                         @foreach (['draft' => 'Draft', 'published' => 'Published'] as $value => $label)
                             <option value="{{ $value }}" @selected(old('status', $course?->status ?? 'draft') === $value)>{{ $label }}</option>
                         @endforeach

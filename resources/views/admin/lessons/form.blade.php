@@ -57,7 +57,7 @@
                         <span id="progress-pct">0%</span>
                     </div>
                     <div class="h-2 rounded bg-gray-200">
-                        <div id="progress-bar" class="h-2 rounded bg-indigo-700" style="width:0%"></div>
+                        <div id="progress-bar" class="h-2 rounded bg-blue-700" style="width:0%"></div>
                     </div>
                 </div>
 

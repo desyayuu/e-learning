@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasAudit;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -11,7 +12,7 @@ use Illuminate\Support\Facades\Storage;
 
 class Lesson extends Model
 {
-    use HasFactory, HasUuids, SoftDeletes;
+    use HasFactory, HasUuids, SoftDeletes, HasAudit;
 
     protected $table = 't_lesson';
 
@@ -19,6 +20,7 @@ class Lesson extends Model
         'course_id', 'title', 'description', 'position',
         'video_path', 'video_original_name',
         'video_status', 'video_error',
+        'created_by', 'updated_by', 'deleted_by',
     ];
 
     public function course(): BelongsTo

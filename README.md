@@ -101,10 +101,16 @@ Seeder membuat **5 course** (4 published, 1 draft) dengan total **16 lesson**:
 ## Diagram Sistem 
 ![Diagram Sistem](docs/design_sistem.drawio.png)
 
+
 ## ERD
 ![ERD Sistem](docs/erd.drawio.png)
 
 Terdapat 3 tabel yaitu d_user, m_course, dan t_lesson. masing-masing id menggunakan uuid, relasi antara m_course dan t_lesson menggunakan one-to-many. relasi antara d_user dan m_course menggunakan one-to-many
+
+## Desain Figma 
+
+Untuk Design Figma bisa diakses melalui link berikut: 
+https://www.figma.com/design/wxdfGVa7aZuR8X1zupydRn/E-Learning?node-id=1-67&t=B7NPUvR4TvvxP6Vh-1
 
 ## Asumsi
  

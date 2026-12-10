@@ -1,59 +1,125 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Documantation E-Learning Web
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi E-Learning sederhana. **Admin** mengelola course dan lesson berupa video. **Student** melihat course, membuka detail course, memilih lesson, dan memutar video.
 
-## About Laravel
+## Fitur
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| Fitur | Keterangan |
+|---|---|
+| Authentication | Login Admin dan Student (Laravel Breeze). Akses halaman dibedakan lewat role. |
+| Course management | Admin: lihat, tambah, ubah, hapus course (judul, deskripsi, status draft/published). Hapus memakai modal konfirmasi. |
+| Lesson management | Admin: tambah, ubah, hapus, dan reorder. |
+| Video upload | Upload via XHR dengan progress bar. Status video: `uploading`, `ready`, `failed`. |
+| Student course view | Student melihat daftar course published, detail course, daftar lesson, dan memutar video. |
+| Video Lesson | Video disimpan di private storage dan hanya bisa diakses lewat route yang mengecek login, role, dan status course. |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Teknologi
 
-## Learning Laravel
+Laravel, PHP, MySQL, Blade, Tailwind CSS, Alpine.js (bawaan Laravel Breeze).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Requirement
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- PHP 8.2 atau lebih baru (ekstensi: `pdo_mysql`, `mbstring`, `fileinfo`)
+- Composer
+- Node.js 18 atau lebih baru dan npm
+- MySQL 8 atau MariaDB setara (bisa lewat XAMPP atau Laragon)
 
-## Laravel Sponsors
+## Instalasi
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+git clone <URL-REPOSITORY> elearning
+cd elearning
 
-### Premium Partners
+composer install
+npm install
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# Windows (PowerShell/CMD): copy .env.example .env
+cp .env.example .env
+php artisan key:generate
+```
 
-## Contributing
+## Konfigurasi
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+1. Pastikan MySQL menyala (XAMPP/Laragon).
+2. Buat database kosong bernama `elearning`, lewat phpMyAdmin (`http://localhost/phpmyadmin`)
+3. Sesuaikan bagian database di `.env`:
 
-## Code of Conduct
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=elearning
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+4. Atur batas upload di `php.ini` (cek lokasinya dengan `php --ini`), lalu restart server:
 
-## Security Vulnerabilities
+```ini
+upload_max_filesize = 200M
+post_max_size = 210M
+max_execution_time = 300
+memory_limit = 512M
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Menjalankan
 
-## License
+```bash
+php artisan migrate:fresh --seed --seeder=DemoSeeder
+npm run build
+php artisan serve
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Buka `http://127.0.0.1:8000`.
+
+Untuk development dengan hot reload, jalankan `npm run dev` di terminal terpisah.
+
+
+## Akun demo
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@example.com` | `password` |
+| Student | `student@example.com` | `password` |
+
+## Data demo
+
+Seeder membuat **5 course** (4 published, 1 draft) dengan total **16 lesson**:
+
+| Course | Status | Lesson |
+|---|---|---|
+| Dasar Pemrograman Web dengan Laravel | published | 4 |
+| Pengantar Basis Data MySQL | published | 3 |
+| HTML dan CSS untuk Pemula | published | 4 |
+| Git dan GitHub Dasar | draft | 2 |
+| Quality Assurance Engineer Dasar | published | 3 |
+
+
+
+
+## Diagram Sistem 
+![Diagram Sistem](docs/design_sistem.drawio.png)
+
+## ERD
+![ERD Sistem](docs/erd.drawio.png)
+
+Terdapat 3 tabel yaitu d_user, m_course, dan t_lesson. masing-masing id menggunakan uuid, relasi antara m_course dan t_lesson menggunakan one-to-many. relasi antara d_user dan m_course menggunakan one-to-many
+
+## Asumsi
+ 
+- Seluruh course gratis. Tidak ada pembelian, pendaftaran, atau pembayaran. Semua student dapat mengakses semua course yang published.
+- Akun dibuat lewat seeder. Registrasi mandiri dinonaktifkan.
+- Satu lesson memiliki satu video. Format yang diterima: MP4 dan WebM, maksimal 200 MB (disesuaikan dengan `php.ini`).
+- Video disimpan di private storage lokal untuk kebutuhan demo, bukan object storage.
+- Penghapusan Course, Lesson, dan Video Lesson memakai soft delete. 
+- Status video ditetapkan di sisi server saat penyimpanan file: `uploading` selama diproses, `ready` jika berhasil, `failed` jika gagal.
+- Penggantian video pada lesson yang sudah `ready`: jika upload baru gagal, video lama tetap dipakai.
+
+ 
+## Keterbatasan dan bagian yang belum selesai
+ 
+- Belum ada fitur enrollment, progress belajar, atau penanda lesson selesai.
+- Halaman Dashboard masih berupa pengalihan ke halaman Course sesuai role, belum berisi ringkasan.
+- Belum ada Halaman data user yang bisa melakukan CRUD user semua role.
+- Video disimpan di disk lokal, belum siap untuk skala besar atau banyak server.
